@@ -3,6 +3,13 @@ floor: 40
 quest_id: f040-release
 ai_assisted: true
 world_flags_set: [key, tower, guard, cleared]
+flag_rules:
+  tower:
+    requires_flags: [key]
+  guard:
+    requires_flags: [tower]
+  cleared:
+    requires_flags: [guard]
 ---
 # 斷鎖通行
 
