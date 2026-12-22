@@ -37,6 +37,16 @@ export function progress(storage){
   for(const stage of stages){if(saved[stage]!==true)break;flags[stage]=true}
   return {
     flags,
+    get destination(){return flags.cleared?null:flags.key?12:9},
+    hint(locked,near,atTower,inTown=false){
+      if(flags.cleared)return '上層通道已開放';
+      if(!flags.key){
+        if(locked)return near?'按 E 拉下青色拉桿，取得銅鑰匙':'走到囚室對面，找青色拉桿';
+        return (inTown?'出西門，':'')+'沿橘線到露天囚室取鑰匙';
+      }
+      if(atTower)return flags.tower?'按 E 進塔，'+this.goal:'按 E 用銅鑰匙開塔門';
+      return flags.tower?'沿金線回塔，'+this.goal:'帶銅鑰匙沿金線前往迷宮塔';
+    },
     get goal(){
       return ['到監獄遺跡拉下囚室拉桿','將銅鑰匙帶到迷宮塔','擊破火炬廊後的獄吏長','挑戰典獄長','上層通道已開放'][Object.keys(flags).length];
     },

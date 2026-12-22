@@ -1099,7 +1099,7 @@
     {
       "id": "vest",
       "name": "鉚釘皮甲",
-      "price": 360,
+      "price": 1000,
       "limit": 1,
       "effect": "每次受傷 −2",
       "kind": "身體"
@@ -1107,7 +1107,7 @@
     {
       "id": "boots",
       "name": "荒原輕靴",
-      "price": 480,
+      "price": 1600,
       "limit": 1,
       "effect": "移動速度 +10%",
       "kind": "足部"

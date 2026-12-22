@@ -5,8 +5,8 @@ export const equipment={bracer:4,vest:2,boots:.1};
 export const goods=[
   {...potion,effect:'回復 '+potion.heal+' HP'},
   {id:'bracer',name:'鑄鐵護腕',price:240,limit:1,effect:'每次命中傷害 +'+equipment.bracer,kind:'手部'},
-  {id:'vest',name:'鉚釘皮甲',price:360,limit:1,effect:'每次受傷 −'+equipment.vest,kind:'身體'},
-  {id:'boots',name:'荒原輕靴',price:480,limit:1,effect:'移動速度 +'+equipment.boots*100+'%',kind:'足部'}
+  {id:'vest',name:'鉚釘皮甲',price:1000,limit:1,effect:'每次受傷 −'+equipment.vest,kind:'身體'},
+  {id:'boots',name:'荒原輕靴',price:1600,limit:1,effect:'移動速度 +'+equipment.boots*100+'%',kind:'足部'}
 ];
 
 export function inventory(saved){

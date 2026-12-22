@@ -347,6 +347,9 @@ function map(canvas,big=false){
     c.beginPath();for(const [x,s] of path)c.lineTo(...pt(x,s));
     c.strokeStyle=color;c.lineWidth=width;c.lineJoin='round';c.stroke();
   };
+  if(!world_flags.key)line([[0,3],[0,94]],'#ff9561',big?4:9);
+  else if(!world_flags.tower&&p.x< -30&&p.s>=155&&p.s<=258)
+    line([[-62,249],[-62,161],[-31,161],[16,161]],'#f4d08b',big?4:9);
   if(locked)line([[-66,222],[-58,222]],'#ff4938',6);
   for(const [,s,x=0] of places)if(typeof s==='number'){
     dot(x,s,big?5:6,'#162a35');dot(x,s,big?3:4,'#ffe1a4');
@@ -373,6 +376,15 @@ function map(canvas,big=false){
       c.fillStyle='#fff4da';c.fillText(a,u+offset,v);
     }
   }
+  if(quest.destination!==null){
+    const [,s,x=0]=places[quest.destination];
+    const [u,v]=pt(x,world_flags.key?s:250.5);
+    c.save();c.translate(u,v);c.rotate(Math.PI/4);
+    for(const [size,color] of [[11,'#182833'],[8,'#fff'],[5,world_flags.key?'#bc7311':'#cc4c19']]){
+      c.fillStyle=color;c.fillRect(-size,-size,2*size,2*size);
+    }
+    c.restore();
+  }
   if(flight)dot(p.x,p.s,9,'#ffdc85');
   c.save();c.translate(...pt(focus.x,focus.s));c.rotate(-(flight?flight.yaw:yaw));
   c.beginPath();c.moveTo(0,-18);c.lineTo(12,13);c.lineTo(0,8);c.lineTo(-12,13);c.closePath();
@@ -387,10 +399,15 @@ for(const [i,[name,s]] of places.entries()){
 }
 mountHud({book,partyNames,openShop:field.shop.open,onOpen(){keys.clear();drag=tap=null;fingers.clear()},openMap(){
   map($('plan'),true);
+  if(quest.destination!==null)$('pageNote').textContent='◆ 主線　·　'+quest.hint(locked,nearSwitch(),p.s>=join,p.s<=gate);
   [...$('stops').children].forEach((button,i)=>{
     button.classList.toggle('here',places[i][0]===district(p));
+    button.classList.toggle('objective',i===quest.destination);
+    if(i===quest.destination)button.setAttribute('aria-label',button.textContent+'，主線目的地');
+    else button.removeAttribute('aria-label');
   });
 }});
+$('quest').onclick=()=>$('places').click();
 let flight=null;
 const eye=camera.clone();
 function homeView(){
@@ -638,7 +655,8 @@ function draw(dt,now){
   const inTown=p.s<=gate;
   $('zone').textContent=district(p);
   if(!entry.active)showArea();
-  $('quest').textContent='斷鎖通行　·　'+quest.goal;
+  const hint=quest.hint(locked,nearSwitch(),p.s>=join,p.s<=gate);
+  if($('nextGoal').textContent!==hint)$('nextGoal').textContent=hint;
   $('conditions').textContent=(inTown?'圈內　SAFE AREA':'圈外　FIELD')+'　·　'+air.label+' '+Math.floor(air.hour)+' 時 '+air.temp.toFixed(1)+'°C';
   $('height').textContent='X '+p.x.toFixed(1)+'  ·  Z '+(-p.s).toFixed(1);
   const person=inTown?closestResident(p):null;

@@ -468,7 +468,15 @@ dt,dd{padding:7px 5px;border-bottom:1px solid #cad5de}dt{color:#5a6e81}dd{text-a
  .fight #party{max-width:32vw}
 }
 
-#quest{position:fixed;top:calc(var(--top) + 136px);left:var(--edge);color:#ffe0a3;background:linear-gradient(90deg,#101f31e8,#101f3177);border-left:2px solid currentColor;font-size:calc(12px * var(--fontScale,1));padding:5px 9px;pointer-events:none}
+#quest{position:fixed;top:calc(var(--top) + 136px);left:var(--edge);color:#ffe0a3;background:linear-gradient(100deg,#0a192ae8,#10263acc);border:0;border-left:3px solid #ffab64;font-size:calc(13px * var(--fontScale,1));padding:7px 12px;min-height:44px;text-align:left;line-height:1.5}
+#quest strong{letter-spacing:.14em}
+#quest span{float:right;margin-left:16px;font-size:.9em;color:#ffe4b7}
+#quest kbd{border:1px solid #ffe4b7a6;border-radius:3px;padding:0 4px}
+#quest b{display:block;font-weight:500;color:white;clear:both}
+#quest:hover,#quest:focus-visible{background:#10263a}
+#stops button.objective{box-shadow:inset 4px 0 #c85813;border-color:#c85813}
+#stops button.objective::after{content:' ◆';color:#a14305}
+@media(max-height:420px){#quest{padding:4px 8px;white-space:normal}#quest strong{display:none}#quest span{float:none;margin:0}}
 :is(.entering,.inside,.talking,.flying,.noGuide) #quest{display:none}
 @media(max-height:400px){#quest{top:auto;bottom:var(--bottom);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:calc(10px * var(--fontScale,1))}}
 
@@ -524,3 +532,18 @@ body #lost[role=alert]:not([hidden]){display:grid!important}
 .fight #party{pointer-events:none}
 #lost{z-index:120}
 #skills button:focus-visible{outline-color:#fff}
+
+/* Keep the upstream return link clear of the keyboard guide. */
+@media(min-width:1000px){
+ body:not(.fight) #sao-seo-backlink{left:auto!important;right:var(--edge);transform:none!important}
+}
+@media(max-width:820px) and (min-height:491px){
+ body:not(.inside) #zoneBanner{top:calc(var(--top) + 218px)}
+}
+@media(max-width:999px){
+ #sao-seo-backlink{left:auto!important;right:var(--edge);transform:none!important;bottom:calc(var(--bottom) + 148px)!important}
+}
+@media(max-height:490px){
+ body:not(.inside) #zoneBanner{top:calc(var(--top) + 46px);left:auto;right:calc(var(--edge) + 55px);transform:none}
+ #sao-seo-backlink{bottom:calc(var(--bottom) + 72px)!important;right:calc(var(--edge) + 72px)}
+}

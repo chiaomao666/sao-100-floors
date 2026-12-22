@@ -116,12 +116,12 @@ test('potion cap, capped healing and no consumption at full HP or on defeat',()=
 });
 
 test('owned gear persists, cannot be purchased twice and affects field hits, defence and travel',()=>{
-  const st=playerStats();st.col=2000;
+  const st=playerStats();st.col=3000;
   for(const key of ['bracer','vest','boots']){
     assert.ok(purchase(st,key));
     assert.equal(purchase(st,key),false);
   }
-  assert.equal(st.col,920);
+  assert.equal(st.col,160);
   const equipped=playerStats(JSON.stringify(st));
   assert.equal(moveBonus(equipped),1.1);assert.equal(speedBonus(equipped),1);
   function exchange(stats){
@@ -146,4 +146,22 @@ test('a single visible pickup accompanies each immediate reward',()=>{
   const h=createHunt(),m=h.mobs[0];m.hp=1;const p=start();
   request(h,p,false,'slash',true);run(h,p,1.2);assert.ok(m.drop>0);
   run(h,p,2);assert.equal(m.drop,0);assert.equal(h.stats.col,72);
+});
+
+import {simulateCol} from './simulate-col.mjs';
+
+test('an old inventory stays equipped even with less than the new gear prices',()=>{
+  const saved=playerStats();
+  saved.col=12;
+  Object.assign(saved.bag,{vest:1,boots:1});
+  const loaded=playerStats(JSON.stringify(saved));
+  assert.deepEqual(loaded,saved);
+  assert.equal(purchase(loaded,'boots'),false);
+  assert.equal(loaded.col,12);
+});
+
+test('the outdoor route affords a bracer before the lever and boots on the way to the tower',()=>{
+  const a=simulateCol('route',300);
+  assert.ok(a.purchaseAt.bracer<a.lever&&a.lever<a.purchaseAt.boots&&a.purchaseAt.boots<a.tower);
+  assert.ok(a.net===a.balance+a.gearCost&&a.deaths===0);
 });

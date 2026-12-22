@@ -294,3 +294,23 @@ test('the 54 outdoor tiles bound their own rotated vertices in both map and worl
     }
   }
 });
+
+test('quest guidance follows the lever, tower and completion without promoting practice',()=>{
+  const data=new Map();
+  const storage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};
+  const q=progress(storage);
+  assert.equal(places[q.destination][0],'露天囚室');
+  assert.match(q.hint(false,false,false,true),/西門.*橘線/);
+  assert.doesNotMatch(q.hint(false,false,false),/出西門/);
+  assert.match(q.hint(true,false,false),/青色拉桿/);
+  assert.match(q.hint(true,true,false),/按 E/);
+  assert.equal(data.size,0);
+  q.advance('key');
+  assert.equal(places[progress(storage).destination][0],'迷宮塔前');
+  assert.match(q.hint(false,false,false),/金線/);
+  assert.match(q.hint(false,false,true),/開塔門/);
+  q.advance('tower');assert.match(q.hint(false,false,true),/獄吏長/);
+  q.advance('guard');assert.match(q.hint(false,false,true),/典獄長/);
+  q.advance('cleared');assert.equal(q.destination,null);
+  q.reset();assert.equal(q.destination,9);
+});
